@@ -1,0 +1,68 @@
+@import "tailwindcss";
+
+@theme {
+  --color-atelier-ivory: #eae8e3;
+  --color-atelier-indigo: #1a2b22;
+  --color-atelier-sakura: #b66d5d;
+  --color-atelier-sakura-dark: #965345;
+  --color-atelier-gold: #a68a56;
+  --color-atelier-gold-dark: #8c7345;
+  --color-atelier-charcoal: #0d1712;
+  --color-atelier-washi: #dfdcd5;
+
+  --font-serif: "Yu Mincho", "Hiragino Mincho ProN", "Hiragino Mincho Pro", "Noto Serif JP", serif;
+  --font-sans: "Yu Gothic", "Hiragino Kaku Gothic ProN", Meiryo, "Noto Sans JP", sans-serif;
+  
+  --animate-wave: wave 8s ease-in-out infinite;
+  --animate-fade-in-up: fadeInUp 0.8s ease-out forwards;
+
+  @keyframes wave {
+    0%, 100% { transform: translateY(0) scaleY(1); }
+    50% { transform: translateY(-10px) scaleY(1.05); }
+  }
+
+  @keyframes fadeInUp {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}
+
+:root {
+  --background: var(--color-atelier-ivory);
+  --foreground: var(--color-atelier-charcoal);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #11141a;
+    --foreground: var(--color-atelier-ivory);
+  }
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-serif);
+}
+
+@utility text-vertical {
+  writing-mode: vertical-rl;
+}
+
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
